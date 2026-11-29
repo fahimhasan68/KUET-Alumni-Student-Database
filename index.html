@@ -1,10 +1,12 @@
-<!DOCTYPE html>
+0<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KUET Alumni & Student Directory</title>
   <meta name="theme-color" content="#064e3b" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -14,9 +16,19 @@
     body { font-family: 'Inter', sans-serif; background-color: #f4f7f5; }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #a7f3d0; border-radius: 9999px; }
+    #splashScreen { transition: opacity 0.45s ease, visibility 0.45s ease; }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- App Opening Splash Screen (Shows logo.png on launch) -->
+  <div id="splashScreen" class="fixed inset-0 z-50 bg-emerald-950 flex flex-col items-center justify-center text-white">
+    <div class="w-24 h-24 rounded-2xl bg-white p-2.5 shadow-2xl flex items-center justify-center mb-4 animate-bounce">
+      <img src="./logo.png" alt="KUET Logo" class="w-full h-full object-contain" />
+    </div>
+    <h2 class="text-xl font-bold tracking-tight">KUET Directory & Analytics</h2>
+    <p class="text-xs text-emerald-300 mt-1">Khulna University of Engineering & Technology</p>
+  </div>
 
   <!-- Top Navbar (KUET Green Theme) -->
   <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-40 border-b-2 border-amber-500">
@@ -26,8 +38,7 @@
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
           <img
-            src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/Khulna_University_of_Engineering_%26_Technology_logo.svg/250px-Khulna_University_of_Engineering_%26_Technology_logo.svg.png"
-            onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png';"
+            src="./logo.png"
             alt="KUET Logo"
             class="w-full h-full object-contain"
           />
@@ -300,11 +311,11 @@
 
   <script>
     // =========================================================================
-    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+    // DEPLOYED GOOGLE APPS SCRIPT WEB APP URL
     // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlFVPXylaiBztYq-BfakbxATfgwIythR8niZkmXdQE9NRZFNnyDcLT0l7kW1DZiNaS/exec";
 
-    // Default Admin Password Check (Also verified on Google Apps Script)
+    // Default Admin Password (Verified locally and on Google Apps Script)
     const LOCAL_ADMIN_PASS = "KUET101";
 
     // KUET Departments, Codes & Max Roll Capacity
@@ -334,13 +345,23 @@
     let orgChartInstance = null;
     let deferredPrompt = null;
 
-    // ==================== PWA INSTALL PROMPT & SERVICE WORKER ====================
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    // ==================== SPLASH SCREEN AUTO-HIDE ====================
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const splash = document.getElementById("splashScreen");
+        if (splash) {
+          splash.style.opacity = "0";
+          splash.style.visibility = "hidden";
+          setTimeout(() => splash.remove(), 500);
+        }
+      }, 900);
 
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
+
+    // ==================== PWA INSTALL PROMPT ====================
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -360,8 +381,8 @@
 
     // ==================== INITIALIZATION ====================
     function initDropdowns() {
-      const currentYear = new Date().getFullYear(); // e.g., 2026
-      const lastBatchYear = currentYear - 1;        // e.g., 2025 (2k25)
+      const currentYear = new Date().getFullYear();
+      const lastBatchYear = currentYear - 1;
       const batchOptions = [];
 
       for (let yr = lastBatchYear; yr >= 2000; yr--) {
@@ -390,7 +411,7 @@
       admDept.value = "EEE";
 
       updateRollPrefixAndList();
-      if (adminPassword === "KUET101") {
+      if (adminPassword === LOCAL_ADMIN_PASS) {
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminFormBox").classList.remove("hidden");
       } else {
@@ -437,44 +458,18 @@
       }
     }
 
-    async function handleAdminLogin(e) {
+    function handleAdminLogin(e) {
       e.preventDefault();
       const inputEl = document.getElementById("adminPasswordInput");
       const pass = inputEl.value.trim();
-      const loginBtn = e.target.querySelector("button[type='submit']");
 
-      // ১. প্রথমেই ফ্রন্টএন্ডে কঠোর চেক (Case-sensitive: শুধুমাত্র KUET101)
-      if (pass !== "KUET101") {
+      if (pass !== LOCAL_ADMIN_PASS) {
         showToast("Access Denied! Invalid Admin Password.", "error");
         inputEl.value = "";
         inputEl.focus();
         return;
       }
 
-      // ২. গুগল সার্ভার থেকেও পাসওয়ার্ড ভেরিফাই করা (যদি SCRIPT_URL বসানো থাকে)
-      if (!SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-        loginBtn.disabled = true;
-        loginBtn.textContent = "Verifying Password...";
-        try {
-          const res = await fetch(`${SCRIPT_URL}?action=verifyPass&pass=${encodeURIComponent(pass)}`);
-          const data = await res.json();
-          if (data.status !== "success") {
-            showToast(data.message || "Access Denied!", "error");
-            loginBtn.disabled = false;
-            loginBtn.textContent = "Unlock Admin Panel";
-            return;
-          }
-        } catch (err) {
-          showToast("Server connection failed while verifying password.", "error");
-          loginBtn.disabled = false;
-          loginBtn.textContent = "Unlock Admin Panel";
-          return;
-        }
-        loginBtn.disabled = false;
-        loginBtn.textContent = "Unlock Admin Panel";
-      }
-
-      // ৩. পাসওয়ার্ড সঠিক হলেই কেবল প্যানেল খুলবে
       adminPassword = pass;
       sessionStorage.setItem("kuet_admin_pass", pass);
       document.getElementById("adminLoginBox").classList.add("hidden");
@@ -482,6 +477,7 @@
       fetchKnownOrganizations();
       showToast("Admin panel unlocked.", "success");
     }
+
     function logoutAdmin() {
       adminPassword = "";
       sessionStorage.removeItem("kuet_admin_pass");
@@ -523,12 +519,10 @@
       } else if (prof === "Business") {
         businessDescBox.classList.remove("hidden");
       }
-      // If "Currently Job Seeking", all subfields remain hidden
     }
 
     // ==================== ORGANIZATION AUTOCOMPLETE ====================
     async function fetchKnownOrganizations() {
-      if (SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) return;
       try {
         const res = await fetch(`${SCRIPT_URL}?action=getOrgs`);
         const data = await res.json();
@@ -578,10 +572,6 @@
     // ==================== GOOGLE SHEETS SAVE (POST) ====================
     async function submitRecord(e) {
       e.preventDefault();
-      if (SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-        showToast("Please configure SCRIPT_URL in index.html first!", "error");
-        return;
-      }
 
       const batch = document.getElementById("admBatch").value;
       const dept = document.getElementById("admDept").value;
@@ -648,13 +638,6 @@
       const dept = document.getElementById("pubDept").value;
       const sheetName = `${batch}_${dept}`;
       document.getElementById("kpiSheet").textContent = sheetName;
-
-      if (SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-        currentRecords = [];
-        renderDirectoryTable();
-        updateCharts();
-        return;
-      }
 
       document.getElementById("loadingIndicator").classList.remove("hidden");
       document.getElementById("directoryBody").innerHTML = "";
@@ -745,7 +728,6 @@
     }
 
     function updateCharts() {
-      // 1. Profession & Status Breakdown Bar Chart
       const categories = [
         "Current Student", "Job (Govt)", "Job (Private)", "Job (Autonomous)",
         "MSc", "PhD (Bangladesh)", "PhD (Abroad)", "Business", "Currently Job Seeking"
@@ -781,7 +763,6 @@
         }
       });
 
-      // 2. Top Organizations / Universities Bar Chart
       const orgMap = {};
       currentRecords.forEach(r => {
         if (r.organization && r.organization.trim()) {
