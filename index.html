@@ -4,44 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KUET Alumni & Student Directory</title>
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#064e3b" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    body { font-family: 'Inter', sans-serif; background-color: #f4f7f5; }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #a7f3d0; border-radius: 9999px; }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Top Navbar -->
-  <header class="bg-blue-950 text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- Top Navbar (KUET Green Theme) -->
+  <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-40 border-b-2 border-amber-500">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Top-Left KUET Logo & Title -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 text-blue-950 font-bold flex items-center justify-center text-lg shadow">
-          <i class="fa-solid fa-graduation-cap"></i>
+        <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/Khulna_University_of_Engineering_%26_Technology_logo.svg/250px-Khulna_University_of_Engineering_%26_Technology_logo.svg.png"
+            onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png';"
+            alt="KUET Logo"
+            class="w-full h-full object-contain"
+          />
         </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight leading-tight">KUET Directory & Analytics</h1>
-          <p class="text-xs text-blue-200">Khulna University of Engineering & Technology</p>
+          <h1 class="text-lg font-bold tracking-tight leading-tight text-white">KUET Directory & Analytics</h1>
+          <p class="text-xs text-emerald-200">Khulna University of Engineering & Technology (Est. 1967)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- PWA Install Button (Appears automatically when installable) -->
-        <button id="installAppBtn" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+        <!-- PWA Install Button -->
+        <button id="installAppBtn" class="hidden bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <i class="fa-solid fa-download"></i> Install App
         </button>
 
-        <nav class="flex bg-blue-900/80 p-1 rounded-xl border border-blue-800">
-          <button id="tabPublic" onclick="switchView('public')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-950 shadow transition">
+        <nav class="flex bg-emerald-900/90 p-1 rounded-xl border border-emerald-800">
+          <button id="tabPublic" onclick="switchView('public')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-950 shadow transition">
             <i class="fa-solid fa-users mr-1"></i> Directory & Analytics
           </button>
-          <button id="tabAdmin" onclick="switchView('admin')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-blue-100 hover:text-white transition">
+          <button id="tabAdmin" onclick="switchView('admin')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:text-white transition">
             <i class="fa-solid fa-user-shield mr-1"></i> Admin Data Entry
           </button>
         </nav>
@@ -55,18 +62,18 @@
     <!-- ==================== PUBLIC DIRECTORY VIEW ==================== -->
     <section id="publicView" class="space-y-6">
       <!-- Filter Bar -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-100">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Select Batch</label>
-            <select id="pubBatch" onchange="loadPublicData()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none bg-slate-50"></select>
+            <label class="block text-xs font-semibold text-emerald-900 uppercase mb-1.5">Select Batch</label>
+            <select id="pubBatch" onchange="loadPublicData()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-slate-50"></select>
           </div>
           <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Select Department</label>
-            <select id="pubDept" onchange="loadPublicData()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none bg-slate-50"></select>
+            <label class="block text-xs font-semibold text-emerald-900 uppercase mb-1.5">Select Department</label>
+            <select id="pubDept" onchange="loadPublicData()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-slate-50"></select>
           </div>
           <div>
-            <button onclick="loadPublicData()" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+            <button onclick="loadPublicData()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
               <i class="fa-solid fa-rotate"></i> Refresh Data
             </button>
           </div>
@@ -75,19 +82,19 @@
 
       <!-- Summary KPIs -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm border-l-4 border-l-emerald-800">
           <p class="text-xs font-semibold text-slate-500 uppercase">Total Recorded</p>
-          <p id="kpiTotal" class="text-2xl font-bold text-blue-950 mt-1">0</p>
+          <p id="kpiTotal" class="text-2xl font-bold text-emerald-950 mt-1">0</p>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm border-l-4 border-l-teal-600">
           <p class="text-xs font-semibold text-slate-500 uppercase">Graduated</p>
-          <p id="kpiGrad" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+          <p id="kpiGrad" class="text-2xl font-bold text-teal-700 mt-1">0</p>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm border-l-4 border-l-amber-500">
           <p class="text-xs font-semibold text-slate-500 uppercase">Current Students</p>
           <p id="kpiCurrent" class="text-2xl font-bold text-amber-600 mt-1">0</p>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm border-l-4 border-l-slate-700">
           <p class="text-xs font-semibold text-slate-500 uppercase">Sheet Tab</p>
           <p id="kpiSheet" class="text-lg font-bold text-slate-800 mt-1.5 font-mono">-</p>
         </div>
@@ -95,17 +102,17 @@
 
       <!-- Real-Time Analytics Bar Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-chart-column text-blue-700"></i> Career & Academic Status Breakdown
+        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
+          <h3 class="text-sm font-bold text-emerald-950 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-chart-column text-emerald-700"></i> Career & Academic Status Breakdown
           </h3>
           <div class="h-64">
             <canvas id="professionChart"></canvas>
           </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-building-columns text-emerald-600"></i> Top Organizations & Universities
+        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
+          <h3 class="text-sm font-bold text-emerald-950 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-building-columns text-teal-700"></i> Top Organizations & Universities
           </h3>
           <div class="h-64">
             <canvas id="orgChart"></canvas>
@@ -114,26 +121,26 @@
       </div>
 
       <!-- Directory Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
-          <h3 class="text-sm font-bold text-slate-800">
-            <i class="fa-solid fa-list-ol text-blue-800 mr-1.5"></i> Serial Roll List
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-emerald-50/50">
+          <h3 class="text-sm font-bold text-emerald-950">
+            <i class="fa-solid fa-list-ol text-emerald-800 mr-1.5"></i> Serial Roll List
           </h3>
           <div class="relative w-full sm:w-72">
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
-            <input id="searchInput" oninput="renderDirectoryTable()" type="text" placeholder="Search roll, name, organization..." class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+            <input id="searchInput" oninput="renderDirectoryTable()" type="text" placeholder="Search roll, name, organization..." class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
         </div>
 
         <div id="loadingIndicator" class="hidden p-8 text-center text-sm text-slate-500">
-          <i class="fa-solid fa-circle-notch fa-spin text-blue-700 text-xl mb-2"></i>
+          <i class="fa-solid fa-circle-notch fa-spin text-emerald-700 text-xl mb-2"></i>
           <p>Fetching data from Google Sheets...</p>
         </div>
 
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr class="bg-emerald-900 text-white text-xs uppercase border-b border-emerald-800">
                 <th class="py-3 px-4 font-semibold">Roll</th>
                 <th class="py-3 px-4 font-semibold">Name</th>
                 <th class="py-3 px-4 font-semibold">Status</th>
@@ -152,28 +159,28 @@
     <section id="adminView" class="hidden max-w-3xl mx-auto">
 
       <!-- Admin Login Box -->
-      <div id="adminLoginBox" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm max-w-md mx-auto mt-8">
-        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center text-xl mb-4">
+      <div id="adminLoginBox" class="bg-white p-8 rounded-2xl border border-emerald-100 shadow-sm max-w-md mx-auto mt-8">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl mb-4">
           <i class="fa-solid fa-lock"></i>
         </div>
-        <h2 class="text-xl font-bold text-slate-900">Admin Authentication</h2>
+        <h2 class="text-xl font-bold text-emerald-950">Admin Authentication</h2>
         <p class="text-xs text-slate-500 mt-1 mb-5">Enter the authorized admin password to add or update records in Google Sheets.</p>
         <form onsubmit="handleAdminLogin(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Admin Password</label>
-            <input id="adminPasswordInput" type="password" required placeholder="Enter password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+            <input id="adminPasswordInput" type="password" required placeholder="Enter password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
-          <button type="submit" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm">
             Unlock Admin Panel
           </button>
         </form>
       </div>
 
       <!-- Admin Data Entry Form -->
-      <div id="adminFormBox" class="hidden bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+      <div id="adminFormBox" class="hidden bg-white p-6 sm:p-8 rounded-2xl border border-emerald-100 shadow-sm">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Student / Alumni Data Entry</h2>
+            <h2 class="text-lg font-bold text-emerald-950">Student / Alumni Data Entry</h2>
             <p class="text-xs text-slate-500">Data saves directly to batch & department-wise Google Sheet tabs.</p>
           </div>
           <button onclick="logoutAdmin()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200">
@@ -186,11 +193,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Batch Year *</label>
-              <select id="admBatch" onchange="updateRollPrefixAndList()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none"></select>
+              <select id="admBatch" onchange="updateRollPrefixAndList()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Department *</label>
-              <select id="admDept" onchange="updateRollPrefixAndList()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none"></select>
+              <select id="admDept" onchange="updateRollPrefixAndList()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
             </div>
           </div>
 
@@ -198,44 +205,45 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Roll Number *</label>
-              <div class="flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-600">
-                <span id="rollPrefixBadge" class="bg-blue-950 text-white font-mono font-bold text-sm px-3.5 py-2.5 flex items-center select-none">1703</span>
+              <div class="flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-600">
+                <span id="rollPrefixBadge" class="bg-emerald-900 text-white font-mono font-bold text-sm px-3.5 py-2.5 flex items-center select-none">1703</span>
                 <select id="admRollSuffix" required class="w-full px-3 py-2.5 text-sm font-mono bg-white focus:outline-none"></select>
               </div>
               <p class="text-[11px] text-slate-400 mt-1">Prefix auto-updates from Batch + Dept code.</p>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Full Name *</label>
-              <input id="admName" type="text" required placeholder="Enter student's full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+              <input id="admName" type="text" required placeholder="Enter student's full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
             </div>
           </div>
 
           <!-- Current Status -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Current Status *</label>
-            <select id="admStatus" onchange="toggleGradFields()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+            <select id="admStatus" onchange="toggleGradFields()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
               <option value="Current Student">Current Student</option>
               <option value="Graduated">Graduated</option>
             </select>
           </div>
 
           <!-- Conditional Graduated Section -->
-          <div id="graduatedFields" class="hidden space-y-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="graduatedFields" class="hidden space-y-4 p-4 rounded-xl bg-emerald-50/40 border border-emerald-200">
             <div>
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Current Profession *</label>
-              <select id="admProfession" onchange="toggleProfessionSubfields()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+              <select id="admProfession" onchange="toggleProfessionSubfields()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                 <option value="Job">Job</option>
                 <option value="MSc">MSc</option>
                 <option value="PhD (Bangladesh)">PhD (Bangladesh)</option>
                 <option value="PhD (Abroad)">PhD (Abroad)</option>
                 <option value="Business">Business</option>
+                <option value="Currently Job Seeking">Currently Job Seeking</option>
               </select>
             </div>
 
             <!-- Job Sector Dropdown -->
             <div id="jobSectorBox">
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Job Sector *</label>
-              <select id="admJobSector" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+              <select id="admJobSector" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                 <option value="Government">Government</option>
                 <option value="Private">Private</option>
                 <option value="Autonomous">Autonomous</option>
@@ -245,14 +253,14 @@
             <!-- Organization / University Name with Autocomplete -->
             <div id="orgNameBox" class="relative">
               <label id="orgLabel" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Organization Name *</label>
-              <input id="admOrg" type="text" autocomplete="off" oninput="filterOrgSuggestions()" onfocus="filterOrgSuggestions()" placeholder="Type organization or university name..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+              <input id="admOrg" type="text" autocomplete="off" oninput="filterOrgSuggestions()" onfocus="filterOrgSuggestions()" placeholder="Type organization or university name..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
               <div id="orgSuggestions" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-44 overflow-y-auto custom-scroll"></div>
             </div>
 
             <!-- Business Description -->
             <div id="businessDescBox" class="hidden">
               <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Business Description *</label>
-              <textarea id="admBusinessDesc" rows="3" placeholder="Describe business type, company name, and industry..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none"></textarea>
+              <textarea id="admBusinessDesc" rows="3" placeholder="Describe business type, company name, and industry..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
             </div>
           </div>
 
@@ -262,22 +270,22 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i> WhatsApp Number</label>
-                <input id="admWhatsapp" type="text" placeholder="+8801XXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+                <input id="admWhatsapp" type="text" placeholder="+8801XXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1"><i class="fa-brands fa-facebook text-blue-600 mr-1"></i> Facebook Profile URL</label>
-                <input id="admFacebook" type="url" placeholder="https://facebook.com/username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+                <input id="admFacebook" type="url" placeholder="https://facebook.com/username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1"><i class="fa-brands fa-telegram text-sky-500 mr-1"></i> Telegram Link / Username</label>
-                <input id="admTelegram" type="text" placeholder="https://t.me/username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+                <input id="admTelegram" type="text" placeholder="https://t.me/username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
               </div>
             </div>
           </div>
 
           <!-- Submit Button -->
           <div class="pt-3">
-            <button id="submitBtn" type="submit" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+            <button id="submitBtn" type="submit" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-cloud-arrow-up"></i> Save to Google Sheets
             </button>
           </div>
@@ -294,7 +302,10 @@
     // =========================================================================
     // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
     // =========================================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTb5JBP-D6PLPhiKYf4AZIPrW_g_BwxG-rIfujvKDa4xBivqEWNAH9BKEnwvqC3iG_/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydgkQoZAR7SDbjyRlv3zJZwo_xo3-hAzqSm2t8HgEB5twrxAoroqJU-72HusJhsZrP/exec";
+
+    // Default Admin Password Check (Also verified on Google Apps Script)
+    const LOCAL_ADMIN_PASS = "KUET101";
 
     // KUET Departments, Codes & Max Roll Capacity
     const DEPARTMENTS = [
@@ -365,7 +376,6 @@
         admBatch.add(new Option(b.label, b.label));
       });
 
-      // Default select 2k17
       pubBatch.value = "2k17";
       admBatch.value = "2k17";
 
@@ -380,14 +390,17 @@
       admDept.value = "EEE";
 
       updateRollPrefixAndList();
-      if (adminPassword) {
+      if (adminPassword === "KUET101") {
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminFormBox").classList.remove("hidden");
+      } else {
+        sessionStorage.removeItem("kuet_admin_pass");
+        adminPassword = "";
       }
     }
 
     function updateRollPrefixAndList() {
-      const batchVal = document.getElementById("admBatch").value; // e.g. "2k17"
+      const batchVal = document.getElementById("admBatch").value;
       const deptShort = document.getElementById("admDept").value;
       const yearPrefix = batchVal.replace("2k", "");
       const deptObj = DEPARTMENTS.find(d => d.short === deptShort);
@@ -412,22 +425,56 @@
       if (view === "public") {
         pubSec.classList.remove("hidden");
         admSec.classList.add("hidden");
-        tabPub.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-950 shadow transition";
-        tabAdm.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-blue-100 hover:text-white transition";
+        tabPub.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-950 shadow transition";
+        tabAdm.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:text-white transition";
         loadPublicData();
       } else {
         pubSec.classList.add("hidden");
         admSec.classList.remove("hidden");
-        tabAdm.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-950 shadow transition";
-        tabPub.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-blue-100 hover:text-white transition";
+        tabAdm.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-950 shadow transition";
+        tabPub.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:text-white transition";
         fetchKnownOrganizations();
       }
     }
 
-    function handleAdminLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      const pass = document.getElementById("adminPasswordInput").value.trim();
-      if (!pass) return;
+      const inputEl = document.getElementById("adminPasswordInput");
+      const pass = inputEl.value.trim();
+      const loginBtn = e.target.querySelector("button[type='submit']");
+
+      // ১. প্রথমেই ফ্রন্টএন্ডে কঠোর চেক (Case-sensitive: শুধুমাত্র KUET101)
+      if (pass !== "KUET101") {
+        showToast("Access Denied! Invalid Admin Password.", "error");
+        inputEl.value = "";
+        inputEl.focus();
+        return;
+      }
+
+      // ২. গুগল সার্ভার থেকেও পাসওয়ার্ড ভেরিফাই করা (যদি SCRIPT_URL বসানো থাকে)
+      if (!SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Verifying Password...";
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=verifyPass&pass=${encodeURIComponent(pass)}`);
+          const data = await res.json();
+          if (data.status !== "success") {
+            showToast(data.message || "Access Denied!", "error");
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Unlock Admin Panel";
+            return;
+          }
+        } catch (err) {
+          showToast("Server connection failed while verifying password.", "error");
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Unlock Admin Panel";
+          return;
+        }
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Unlock Admin Panel";
+      }
+
+      // ৩. পাসওয়ার্ড সঠিক হলেই কেবল প্যানেল খুলবে
       adminPassword = pass;
       sessionStorage.setItem("kuet_admin_pass", pass);
       document.getElementById("adminLoginBox").classList.add("hidden");
@@ -435,7 +482,6 @@
       fetchKnownOrganizations();
       showToast("Admin panel unlocked.", "success");
     }
-
     function logoutAdmin() {
       adminPassword = "";
       sessionStorage.removeItem("kuet_admin_pass");
@@ -477,6 +523,7 @@
       } else if (prof === "Business") {
         businessDescBox.classList.remove("hidden");
       }
+      // If "Currently Job Seeking", all subfields remain hidden
     }
 
     // ==================== ORGANIZATION AUTOCOMPLETE ====================
@@ -510,8 +557,8 @@
       }
 
       box.innerHTML = matches.map(org => `
-        <button type="button" onclick="selectOrganization('${org.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2 text-xs hover:bg-blue-50 text-slate-700 border-b border-slate-100 last:border-0">
-          <i class="fa-solid fa-building text-blue-600 mr-1.5"></i> ${org}
+        <button type="button" onclick="selectOrganization('${org.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 text-slate-700 border-b border-slate-100 last:border-0">
+          <i class="fa-solid fa-building text-emerald-700 mr-1.5"></i> ${org}
         </button>
       `).join("");
       box.classList.remove("hidden");
@@ -551,7 +598,7 @@
         status: status,
         profession: profession,
         jobSector: (status === "Graduated" && profession === "Job") ? document.getElementById("admJobSector").value : "",
-        organization: (status === "Graduated" && profession !== "Business") ? document.getElementById("admOrg").value.trim() : "",
+        organization: (status === "Graduated" && profession !== "Business" && profession !== "Currently Job Seeking") ? document.getElementById("admOrg").value.trim() : "",
         businessDesc: (status === "Graduated" && profession === "Business") ? document.getElementById("admBusinessDesc").value.trim() : "",
         whatsapp: document.getElementById("admWhatsapp").value.trim(),
         facebook: document.getElementById("admFacebook").value.trim(),
@@ -658,7 +705,7 @@
 
       tbody.innerHTML = filtered.map(r => {
         const statusBadge = r.status === "Graduated"
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Graduated</span>`
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">Graduated</span>`
           : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Current Student</span>`;
 
         const profText = r.status === "Graduated"
@@ -666,13 +713,16 @@
              ${r.jobSector ? `<div class="text-xs text-slate-500">${r.jobSector} Sector</div>` : ""}`
           : `<span class="text-xs text-slate-400">Undergraduate</span>`;
 
-        const detailText = r.profession === "Business"
-          ? `<span class="text-slate-700">${r.businessDesc || "-"}</span>`
-          : `<span class="font-medium text-slate-800">${r.organization || "-"}</span>`;
+        let detailText = `<span class="font-medium text-slate-800">${r.organization || "-"}</span>`;
+        if (r.profession === "Business") {
+          detailText = `<span class="text-slate-700">${r.businessDesc || "-"}</span>`;
+        } else if (r.profession === "Currently Job Seeking") {
+          detailText = `<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600">Open to Opportunities</span>`;
+        }
 
         const waClean = r.whatsapp ? r.whatsapp.replace(/[^0-9]/g, "") : "";
         const waBtn = waClean
-          ? `<a href="https://wa.me/${waClean}" target="_blank" title="WhatsApp" class="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></a>`
+          ? `<a href="https://wa.me/${waClean}" target="_blank" title="WhatsApp" class="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></a>`
           : "";
         const fbBtn = r.facebook
           ? `<a href="${r.facebook}" target="_blank" title="Facebook" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>`
@@ -682,8 +732,8 @@
           : "";
 
         return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-3 px-4 font-mono font-bold text-blue-950">${r.roll}</td>
+          <tr class="hover:bg-emerald-50/40 transition">
+            <td class="py-3 px-4 font-mono font-bold text-emerald-950">${r.roll}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">${r.name}</td>
             <td class="py-3 px-4">${statusBadge}</td>
             <td class="py-3 px-4">${profText}</td>
@@ -696,7 +746,10 @@
 
     function updateCharts() {
       // 1. Profession & Status Breakdown Bar Chart
-      const categories = ["Current Student", "Job (Govt)", "Job (Private)", "Job (Autonomous)", "MSc", "PhD (Bangladesh)", "PhD (Abroad)", "Business"];
+      const categories = [
+        "Current Student", "Job (Govt)", "Job (Private)", "Job (Autonomous)",
+        "MSc", "PhD (Bangladesh)", "PhD (Abroad)", "Business", "Currently Job Seeking"
+      ];
       const counts = categories.map(cat => {
         if (cat === "Current Student") return currentRecords.filter(r => r.status === "Current Student").length;
         if (cat === "Job (Govt)") return currentRecords.filter(r => r.profession === "Job" && r.jobSector === "Government").length;
@@ -713,7 +766,10 @@
           datasets: [{
             label: "Students / Alumni",
             data: counts,
-            backgroundColor: ["#f59e0b", "#1e3a8a", "#2563eb", "#0284c7", "#059669", "#7c3aed", "#db2777", "#ea580c"],
+            backgroundColor: [
+              "#f59e0b", "#065f46", "#059669", "#0d9488",
+              "#0284c7", "#7c3aed", "#db2777", "#ea580c", "#64748b"
+            ],
             borderRadius: 6
           }]
         },
@@ -743,7 +799,7 @@
           datasets: [{
             label: "Count",
             data: sortedOrgs.length ? sortedOrgs.map(i => i[1]) : [0],
-            backgroundColor: "#10b981",
+            backgroundColor: "#047857",
             borderRadius: 6
           }]
         },
@@ -761,7 +817,7 @@
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition-all ${
-        type === "error" ? "bg-rose-600" : "bg-emerald-600"
+        type === "error" ? "bg-rose-600" : "bg-emerald-800"
       }`;
       toast.classList.remove("hidden");
       setTimeout(() => toast.classList.add("hidden"), 3500);
