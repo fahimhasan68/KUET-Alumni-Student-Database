@@ -1,8 +1,10 @@
 {
+  "id": "./",
   "name": "KUET Alumni & Student Directory",
   "short_name": "KUET Directory",
   "description": "Batch & Department-wise KUET Student & Alumni Directory with Real-time Analytics",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#064e3b",
   "theme_color": "#064e3b",
@@ -11,13 +13,13 @@
       "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
