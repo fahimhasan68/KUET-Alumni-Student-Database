@@ -1,5 +1,5 @@
-const CACHE_NAME = "kuet-directory-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "kuet-directory-v2";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
