@@ -50,8 +50,8 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- PWA Install Button -->
-        <button id="installAppBtn" class="hidden bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+        <!-- PWA Install Button (Always visible unless already running as standalone app) -->
+        <button id="installAppBtn" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <i class="fa-solid fa-download"></i> Install App
         </button>
 
@@ -345,7 +345,7 @@
     let orgChartInstance = null;
     let deferredPrompt = null;
 
-    // ==================== SPLASH SCREEN AUTO-HIDE ====================
+    // ==================== SPLASH SCREEN & SERVICE WORKER ====================
     window.addEventListener("load", () => {
       setTimeout(() => {
         const splash = document.getElementById("splashScreen");
@@ -362,21 +362,29 @@
     });
 
     // ==================== PWA INSTALL PROMPT ====================
+    const installBtn = document.getElementById("installAppBtn");
+
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+      installBtn.classList.add("hidden");
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      const btn = document.getElementById("installAppBtn");
-      btn.classList.remove("hidden");
+      installBtn.classList.remove("hidden");
     });
 
-    document.getElementById("installAppBtn").addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") {
-        document.getElementById("installAppBtn").classList.add("hidden");
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") {
+          installBtn.classList.add("hidden");
+        }
+        deferredPrompt = null;
+      } else {
+        alert("To install this app:\n\n1. Tap the browser menu (⋮ or Share icon).\n2. Select 'Add to Home screen' or 'Install app'.");
       }
-      deferredPrompt = null;
     });
 
     // ==================== INITIALIZATION ====================
