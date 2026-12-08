@@ -1,0 +1,8 @@
+{
+  "appId": "edu.kuet.directory",
+  "appName": "KUET Directory",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
